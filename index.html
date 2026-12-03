@@ -651,9 +651,9 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 <section class="section about" id="about" aria-label="About">
   <div class="about-top">
     <div class="about-bio">
-      <p class="bio">I was born in Seoul and raised in Los Angeles &amp; am bilingual in Korean and English (working on a third: French!)</p>
+      <p class="bio">I was born in Seoul, grew up in Los Angeles, and am now based at Stanford. I speak Korean and English, and I’m working on a third: French!</p>
       <p class="bio">In my free time, I like to play the <button type="button" class="hob" data-hob="cello" aria-expanded="false" aria-controls="hob-cello">cello</button> and <button type="button" class="hob" data-hob="draw" aria-expanded="false" aria-controls="hob-draw">draw</button>.</p>
-      <p class="currently">Also currently working on <button type="button" class="hob" id="wip-btn" aria-haspopup="dialog">this</button> :)</p>
+      <p class="currently">(Also currently working on <button type="button" class="hob" id="wip-btn" aria-haspopup="dialog">this</button>)</p>
     </div>
     <figure class="portrait">
       <img class="portrait-img" src="img/portrait.jpg?v=2" alt="Annie So">
@@ -1215,10 +1215,13 @@ function goProjects() {
 }
 /* Blurbs shown above the cards for each category — EDIT these */
 const CAT_BLURBS = {
-  all:  "Placeholder: a short intro to my work as a whole — how mechanical engineering, wearables, and customer experience come together.",
-  me:   "Placeholder: what mechanical engineering means to me — the kinds of mechanisms, structures, and builds I gravitate toward.",
-  wear: "Placeholder: why I design wearables — textiles, soft electronics, and making technology that works with the body.",
-  ux:   "Placeholder: how I think about customer experience — hospitality, communication, and designing for the people on the other side.",
+  "all": "Human-centered design ties all of my work together, and everything I make starts with listening to people. Every project here began with a real person's need, and ended with something built to meet it thoughtfully.",
+  "me": "I aspire to design products people want to reach for every day. Things that fold, click, and fit just right, engineered to feel effortless in the hand and quietly elevate the quality of everyday life.",
+  "wear": "I've always loved fashion, and I'm drawn to the craft behind it: how fabric drapes, how a garment moves, how a well-made piece can change the way someone feels. I bring that sensibility into my work, from sewing and weaving to wearable technology designed to look as good as it works.",
+  "ux": "Good design doesn't stop at the object. It's also about how people feel when they use it. Whether I'm behind the bar at On Call, leading a campus tour, or prototyping an app, I care deeply about the thoughtful details that make people feel welcomed, understood, and looked after.",
+  "me+wear": "This is where I engineer for the body, and every design has to move, bend, and breathe with the person wearing it. I love working with soft electronics and unconventional materials that can bend, stretch, and move with the person wearing them.",
+  "me+ux": "This is where engineering meets empathy, and every design decision comes back to the person using it. Each one started with observing a real interaction, and ended with a mechanism designed to feel intuitive and work every time.",
+  "ux+wear": "This is where garment meets everyday comfort, and I always design around the moment a person puts it on. Each project began with a small, familiar frustration, and ended as something designed to make getting dressed feel a little easier.",
 };
 const FILTERS = [["all","all projects"], ["me","mechanical engineering"], ["wear","wearables"], ["ux","customer experience"]];
 let filter = null; // null = cards folded away
