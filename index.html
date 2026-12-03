@@ -1607,6 +1607,7 @@ setBarHeight(); addEventListener("resize", setBarHeight);
 addEventListener("scroll", updateNav, { passive: true });
 addEventListener("resize", updateNav);
 nav.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+  openHob(null); // any top-bar choice folds away the cello / drawings drop-downs
   if (b.dataset.go === "projects") { if (!filter) setFilter("all"); goProjects(); return; } // Projects in the bar opens the cards
   if (b.dataset.go === "stage") { setFilter(null); openHob(null); scrollTo({ top: 0, behavior: smooth() }); } // Home folds away the project cards and the cello / drawings drop-downs
   else document.getElementById(b.dataset.go).scrollIntoView({ behavior: smooth() });
