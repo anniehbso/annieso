@@ -70,13 +70,13 @@ body { overflow-x: clip; }
 .stage.compact .hello .row.name-short { display: flex; }
 .stage.compact .hello { font-weight: 400; font-size: var(--fs-line); letter-spacing: 0; line-height: 1.2; } /* matches "Student at Stanford" */
 /* Polaroid + Venn pages: each fills the window and its content sits centered between the top and bottom bars */
-.stage .step:nth-child(3), .stage .step:nth-child(4) { scroll-snap-align: center; }
+.step.s-pol, .step.step-venn { scroll-snap-align: center; }
 .stage.compact .step:nth-child(1), .stage.compact .step:nth-child(2) { scroll-snap-align: none; }
-body.bars-on .stage .step:nth-child(3), body.bars-on .stage .step:nth-child(4) { min-height: 100svh; padding-block: 72px 80px; }
+body.bars-on .step.s-pol, body.bars-on .step.step-venn { min-height: 100svh; padding-block: 72px 80px; }
 body.bars-on .venn { max-height: calc(100svh - 250px); }
 /* smooth resize when the bars arrive */
 .venn { transition: max-height 1100ms cubic-bezier(.65,0,.35,1); }
-.stage .step:nth-child(3), .stage .step:nth-child(4) { transition: padding 1100ms cubic-bezier(.65,0,.35,1); }
+.step.s-pol, .step.step-venn { transition: padding 1100ms cubic-bezier(.65,0,.35,1); }
 
 .hello { font-size: clamp(40px, 10vw, 136px); white-space: nowrap; letter-spacing: -.03em; line-height: .92; display: grid; justify-items: center; }
 .hello .row { display: flex; align-items: center; gap: .14em; }
@@ -85,6 +85,9 @@ body.bars-on .venn { max-height: calc(100svh - 250px); }
 .study { display: grid; gap: 18px; justify-items: center; }
 .study .big { font-size: clamp(36px, 6.4vw, 80px); letter-spacing: -.04em; line-height: 1; max-width: 14ch; }
 .study .small { font-size: var(--fs-line); }
+/* intro flow: "Mechanical Engineering & Design"; once tightened (with "Annie So"): "Human-Centered Designer & Mechanical Engineer" */
+.study .study-short, .stage.compact .study .study-full { display: none; }
+.stage.compact .study .study-short { display: inline; }
 .study .serif { font-size: 1em; }
 
 .passion { display: grid; gap: 20px; justify-items: center; width: min(100%, 760px); }
@@ -164,6 +167,7 @@ body.bars-on .venn { max-height: calc(100svh - 250px); }
 .cap-slot { display: grid; justify-items: center; margin-top: 16px; min-height: 1.6em; }
 .cap-slot > * { grid-area: 1 / 1; align-self: center; }
 .venn-caption { min-height: 1.6em; transition: opacity 220ms ease; }
+.venn-caption.quiet { color: rgb(3 25 39 / .55); } /* the lasting hint, a step lighter */
 .venn-filters { opacity: 0; visibility: hidden; transition: opacity 450ms ease, visibility 0s 450ms; }
 .cap-slot.filters-on .venn-filters { opacity: 1; visibility: visible; transition: opacity 450ms ease; }
 .cap-slot.filters-on .venn-caption { opacity: 0 !important; }
@@ -173,7 +177,8 @@ body.bars-on .venn { max-height: calc(100svh - 250px); }
 /* All Venn text uses the typewriter face */
 .venn .item, .venn .hcd { font-family: var(--font-mono); }
 .venn .item { font-size: 14.5px; font-weight: 400; }
-.venn .set-label { font-size: 17px; }
+.venn .set-label { font-size: 17px; cursor: pointer; }
+.venn .set-label:hover, .venn .set-label:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
 .venn .hcd { font-size: 14.5px; font-weight: 500; font-style: italic; letter-spacing: .06em; }
 
 .dots { display: flex; gap: 8px; }
@@ -199,6 +204,9 @@ body.bars-on .venn { max-height: calc(100svh - 250px); }
 .chip .dot-c { width: 9px; height: 9px; }
 .chip[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .filter-note { margin: 0 0 16px; }
+/* a short blurb about the chosen category, between the filters and the cards */
+.cat-blurb { font-family: var(--font-display); font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; max-width: 62ch; margin: -6px 0 32px; }
+.cat-blurb[hidden] { display: none; }
 /* project cards stay folded away until a filter is picked; picking the underlined one again folds them back */
 #projects { gap: 0; transition: padding-bottom 650ms cubic-bezier(.65,0,.35,1); }
 #projects:not(:has(.proj-wrap.open)) { padding-bottom: 0; border-bottom-color: transparent; }
@@ -575,12 +583,13 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 
   <div class="step" data-name="Studying">
     <div class="study">
-      <p class="big">Mechanical Engineering &amp; Design</p>
-      <p class="small">Student at <span class="serif">Stanford</span></p>
+      <p class="big"><span class="study-full">Mechanical Engineering &amp; Design</span><span class="study-short">Wearables<br>Machines<br>Experiences</span></p>
+      <p class="small"><span class="study-full">Student at <span class="serif">Stanford</span></span><span class="study-short">Making things people love to use</span></p>
     </div>
   </div>
 
-  <div class="step" data-name="Passions">
+
+  <div class="step s-pol" data-name="Passions">
     <div class="passion">
       <p class="passion-lead">I’ve always been drawn to</p>
       <ul class="polaroids">
@@ -602,9 +611,9 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
         <circle class="ring r2" cx="210" cy="365" r="150"/>
         <circle class="ring r3" cx="390" cy="365" r="150"/>
         <g class="fade">
-          <text class="set-label" x="300" y="31" text-anchor="middle">WEARABLES</text>
-          <text class="set-label" x="165" y="549" text-anchor="middle"><tspan x="165">MECHANICAL</tspan><tspan x="165" dy="20">ENGINEERING</tspan></text>
-          <text class="set-label" x="435" y="559" text-anchor="middle">CX</text>
+          <text class="set-label" data-set="wear" role="button" tabindex="0" x="300" y="31" text-anchor="middle">WEARABLES</text>
+          <text class="set-label" data-set="me" role="button" tabindex="0" x="165" y="549" text-anchor="middle"><tspan x="165">MECHANICAL</tspan><tspan x="165" dy="20">ENGINEERING</tspan></text>
+          <text class="set-label" data-set="ux" role="button" tabindex="0" x="435" y="549" text-anchor="middle"><tspan x="435">CUSTOMER</tspan><tspan x="435" dy="20">EXPERIENCE</tspan></text>
         </g>
         <g class="fade late" id="venn-items"></g>
       </svg>
@@ -631,10 +640,12 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
       </div>
     </div>
     <p class="filter-note mono" id="filter-note" hidden></p>
+    <p class="cat-blurb" id="cat-blurb"></p>
     <div class="grid" id="grid"></div>
     <div class="skill-results" id="skill-results" hidden></div>
   </div></div>
 </section>
+
 
 <!-- ===== About ===== -->
 <section class="section about" id="about" aria-label="About">
@@ -716,7 +727,7 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 const SETS = {
   me:   { label: "Mechanical Engineering", num: "01", color: "var(--me)" },
   wear: { label: "Wearables",  num: "02", color: "var(--wear)" },
-  ux:   { label: "CX",                     num: "03", color: "var(--ux)" },
+  ux:   { label: "Customer Experience",    num: "03", color: "var(--ux)" },
 };
 const PROJECTS = [
   /* Names inside the Venn are placed automatically: clustered around the middle of their section, kept off the edges. */
@@ -867,7 +878,7 @@ const REGION_POS = {
   "wear": [300, 125], "me": [128, 410], "ux": [472, 410],
   "me+wear": [226, 272], "ux+wear": [374, 272], "me+ux": [300, 456], "me+ux+wear": [300, 318],
 };
-const STEP_TIMES = [500, 1600, 7000];
+const STEP_TIMES = [500, 1600, 7000]; // hold on: hello, studies, polaroids
 /* Venn palette: Portra blush. Oxblood, olive, cream; overlaps are even mixes; center is a deep brown as the focal point. */
 const REGION_FILL = {
   "wear": "#6B1E24", "me": "#7D7A45", "ux": "#FAF0E2",
@@ -987,29 +998,33 @@ let DEFAULT_CAP = ""; // becomes the hint once the Venn finishes drawing
 let hintDismissed = false; // after the first project click, the hint never comes back
 /* after the first project click, or ~5s of the hint, the filters take over the caption line */
 const capSlot = $("#cap-slot"); let filtersT, unhoverT;
-function filtersOn() { // ~5s after the hint: the bars slide in and the hint fades away for good
+/* a quieter hint that stays for good once the first one has had its moment (wording follows the device) */
+const TOUCH = matchMedia("(hover: none), (pointer: coarse)").matches;
+const QUIET_CAP = TOUCH ? "[ tap a name to open · tap a circle to browse ]" : "[ click a name to open · click a circle to browse ]";
+function setCap(text) { caption.textContent = text; caption.classList.toggle("quiet", text === QUIET_CAP); }
+function toQuiet(fade) {
+  hintDismissed = true;
+  const wasHint = caption.textContent === DEFAULT_CAP || !caption.textContent;
+  DEFAULT_CAP = QUIET_CAP;
+  if (!wasHint || hoverKey) return;
+  if (!fade) { setCap(QUIET_CAP); return; }
+  caption.style.transition = "opacity 500ms ease"; caption.style.opacity = "0";
+  setTimeout(() => { if (!hoverKey) setCap(QUIET_CAP); caption.style.opacity = "1"; }, 520);
+}
+function filtersOn() { // ~5s after the hint: the bars slide in and the hint settles into its quiet version
   clearTimeout(filtersT);
   if (!navShown) { navShown = true; updateNav(); }
-  hintDismissed = true;
-  if (caption.textContent === DEFAULT_CAP && DEFAULT_CAP) {
-    caption.style.transition = "opacity 700ms ease"; caption.style.opacity = "0";
-    setTimeout(() => { if (!hoverKey) caption.textContent = ""; caption.style.opacity = ""; caption.style.transition = ""; }, 720);
-  }
-  DEFAULT_CAP = "";
+  toQuiet(true);
 }
 function showHint() {
-  if (hintDismissed) return;
+  if (hintDismissed) { toQuiet(true); return; }
   filtersT = setTimeout(filtersOn, 5700);
-  DEFAULT_CAP = "[ click on a project to learn more ]";
+  DEFAULT_CAP = TOUCH ? "[ tap on a project to learn more ]" : "[ click on a project to learn more ]";
   if (hoverKey) return;
   caption.style.transition = "none"; caption.style.opacity = "0"; caption.textContent = DEFAULT_CAP;
   requestAnimationFrame(() => requestAnimationFrame(() => { caption.style.transition = "opacity 700ms ease"; caption.style.opacity = "1"; }));
 }
-function dismissHint() {
-  hintDismissed = true;
-  if (caption.textContent === DEFAULT_CAP) caption.textContent = "";
-  DEFAULT_CAP = "";
-}
+function dismissHint() { toQuiet(false); }
 let hoverKey = null;
 function pointToKey(evt) {
   const pt = venn.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
@@ -1018,16 +1033,17 @@ function pointToKey(evt) {
   return inside.length ? key(inside) : null;
 }
 venn.addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return; // phones: no hover captions — a tap acts straight away
   const k = pointToKey(e);
   if (k === hoverKey) return;
   if (hoverKey) regionEls[hoverKey].classList.remove("on");
   hoverKey = k;
   clearTimeout(unhoverT);
-  if (k) { regionEls[k].classList.add("on"); caption.textContent = `[ ${regionName(k)} ]`; capSlot.classList.add("hovering"); }
-  else { caption.textContent = DEFAULT_CAP; unhoverT = setTimeout(() => capSlot.classList.remove("hovering"), 300); }
+  if (k) { regionEls[k].classList.add("on"); setCap(`[ ${regionName(k)} ]`); capSlot.classList.add("hovering"); }
+  else { setCap(DEFAULT_CAP); unhoverT = setTimeout(() => capSlot.classList.remove("hovering"), 300); }
 });
 venn.addEventListener("pointerleave", () => {
-  if (hoverKey) regionEls[hoverKey].classList.remove("on"); hoverKey = null; caption.textContent = DEFAULT_CAP;
+  if (hoverKey) regionEls[hoverKey].classList.remove("on"); hoverKey = null; setCap(DEFAULT_CAP);
   clearTimeout(unhoverT); unhoverT = setTimeout(() => capSlot.classList.remove("hovering"), 300); // short pause so the row doesn't flicker
 });
 venn.addEventListener("click", e => {
@@ -1035,6 +1051,13 @@ venn.addEventListener("click", e => {
   const k = pointToKey(e); if (!k) return;
   setFilter(k === "me+ux+wear" ? "all" : k);
   goProjects();
+});
+
+/* Venn category titles: open the project cards for that category */
+document.querySelectorAll(".venn .set-label[data-set]").forEach(t => {
+  const go = e => { e.stopPropagation(); setFilter(t.dataset.set); goProjects(); };
+  t.addEventListener("click", go);
+  t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } });
 });
 
 /* ---------- Intro sequence ---------- */
@@ -1047,7 +1070,7 @@ function reveal(s) {
   // Before any scroll, "Hi, I'm Annie" stays (e.g. when the page reopens partway down).
   if (userInteracted && (s === steps[2] || s === steps[3])) compact();
   if (s === steps[steps.length - 1]) {
-    setTimeout(() => { if (userInteracted || autoIdx >= steps.length - 1) compact(); }, 2800); // after the Venn finishes drawing
+    setTimeout(() => { if (userInteracted || autoIdx >= AUTO.length - 1) compact(); }, 2800); // after the Venn finishes drawing
     setTimeout(showHint, 3000);
   }
 }
@@ -1080,6 +1103,8 @@ function startReveal() {
    Stops for good as soon as the visitor scrolls, taps, or presses a key. */
 const SCROLL_MS = 1400;
 let autoIdx = 0, autoTimer = null, autoOn = true, raf = null;
+/* the autoplay path: intro → studies → polaroids → Venn (About sits after the projects, outside the flow) */
+const AUTO = steps;
 const root = document.documentElement;
 function glideTo(el) {
   const start = scrollY, end = el.getBoundingClientRect().top + scrollY, t0 = performance.now();
@@ -1094,10 +1119,10 @@ function glideTo(el) {
   raf = requestAnimationFrame(frame);
 }
 function scheduleNext(delay) {
-  if (!autoOn || autoIdx >= steps.length - 1) return;
+  if (!autoOn || autoIdx >= AUTO.length - 1) return;
   autoTimer = setTimeout(() => {
     autoIdx++;
-    glideTo(steps[autoIdx]);
+    glideTo(AUTO[autoIdx]);
     scheduleNext(SCROLL_MS + STEP_TIMES[autoIdx]);
   }, delay);
 }
@@ -1117,7 +1142,7 @@ let snapT = null, snapRaf = null, snapping = false;
 const noAutoSnap = matchMedia("(max-width: 768px), (pointer: coarse)");
 function gentleSnap() {
   if (noAutoSnap.matches) return;
-  if (autoOn && autoIdx < steps.length - 1) return;         // the intro autoplay is driving the scroll
+  if (autoOn && autoIdx < AUTO.length - 1) return;         // the intro autoplay is driving the scroll
   if (document.querySelector("dialog[open]")) return;        // a panel or pop-up is open
   const vh = innerHeight, compactOn = $("#stage").classList.contains("compact");
   let best = null;
@@ -1131,7 +1156,7 @@ function gentleSnap() {
   // About page: settle with its top tucked right under the top bar so it fills the view
   const ab = $("#about");
   if (ab && !document.querySelector(".hob-panel.open")) {
-    const d = ab.getBoundingClientRect().top - $("#topnav").offsetHeight;
+    const d = ab.getBoundingClientRect().top - (navShown ? $("#topnav").offsetHeight : 0);
     if (best === null || Math.abs(d) < Math.abs(best)) best = d;
   }
   // open project window: settle with the line over the cards on the top bar's line (its layout height, not mid-slide)
@@ -1188,7 +1213,14 @@ function goProjects() {
     }, 800);
   });
 }
-const FILTERS = [["all","all projects"], ["me","mechanical engineering"], ["wear","wearables"], ["ux","cx"]];
+/* Blurbs shown above the cards for each category — EDIT these */
+const CAT_BLURBS = {
+  all:  "Placeholder: a short intro to my work as a whole — how mechanical engineering, wearables, and customer experience come together.",
+  me:   "Placeholder: what mechanical engineering means to me — the kinds of mechanisms, structures, and builds I gravitate toward.",
+  wear: "Placeholder: why I design wearables — textiles, soft electronics, and making technology that works with the body.",
+  ux:   "Placeholder: how I think about customer experience — hospitality, communication, and designing for the people on the other side.",
+};
+const FILTERS = [["all","all projects"], ["me","mechanical engineering"], ["wear","wearables"], ["ux","customer experience"]];
 let filter = null; // null = cards folded away
 const chips = $("#chips"), grid = $("#grid"), note = $("#filter-note");
 FILTERS.forEach(([k,l]) => {
@@ -1196,11 +1228,9 @@ FILTERS.forEach(([k,l]) => {
   b.className = "chip"; b.type = "button"; b.dataset.k = k;
   b.innerHTML = (SETS[k] ? `<span class="dot-c" style="--c:${SETS[k].color}"></span>` : "") + l;
   b.addEventListener("click", () => {
-    const closing = k === filter;
-    setFilter(closing ? null : k);
-    // opening: glide down to the cards; folding: settle back on the Venn
-    if (closing) $(".step-venn").scrollIntoView({ behavior: smoothMo(), block: "center" });
-    else goProjects();
+    if (k === filter) return; // already showing: re-clicking keeps the cards open
+    setFilter(k);
+    goProjects();
   });
   chips.appendChild(b);
 });
@@ -1214,6 +1244,8 @@ function setFilter(k) {
   $("#proj-wrap").classList.toggle("open", !!k);
   if (!k) return; // folded: keep the last cards in place so the fold animates smoothly
   note.hidden = true; // no "[ showing … ]" label for intersections
+  const blurb = CAT_BLURBS[k] || (k.includes("+") ? `Placeholder: a sentence or two about where ${k.split("+").map(x => SETS[x].label.toLowerCase()).join(" and ")} overlap in my work.` : "");
+  $("#cat-blurb").textContent = blurb; $("#cat-blurb").hidden = !blurb || view === "skill";
   renderGrid();
 }
 /* ---------- By skill: families → skills → every project's write-up for that skill ---------- */
@@ -1244,7 +1276,7 @@ function setView(v) {
   view = v;
   const sk = v === "skill";
   document.querySelectorAll(".vtabs [data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
-  chips.hidden = sk; grid.hidden = sk;
+  chips.hidden = sk; grid.hidden = sk; $("#cat-blurb").hidden = sk || !$("#cat-blurb").textContent;
   $("#skill-nav").hidden = !sk; $("#skill-results").hidden = !sk;
   if (sk) renderSkills();
   else if (!filter) setFilter("all"); // back on "By field" with nothing picked: show all projects
@@ -1549,8 +1581,10 @@ function updateNav() {
   nav.classList.toggle("show", navShown);
   $("#bottombar").classList.toggle("show", navShown);
   document.body.classList.toggle("bars-on", navShown);
-  const inAbout = $("#about").getBoundingClientRect().top < innerHeight * 0.5;
-  nav.querySelectorAll("[data-go]").forEach(b => b.setAttribute("aria-current", b.dataset.go === (inAbout ? "about" : inProjects ? "projects" : "stage")));
+  const mid = innerHeight * 0.5, ar = $("#about").getBoundingClientRect(), pr2 = projectsEl.getBoundingClientRect();
+  const inAbout = ar.top < mid && ar.bottom > mid;
+  const inProj = pr2.top < mid && pr2.bottom > mid;
+  nav.querySelectorAll("[data-go]").forEach(b => b.setAttribute("aria-current", b.dataset.go === (inAbout ? "about" : inProj ? "projects" : "stage")));
 }
 // Copy email + toast
 const toast = $("#toast"); let toastT;
