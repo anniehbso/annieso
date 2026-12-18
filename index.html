@@ -72,7 +72,7 @@ body { overflow-x: clip; }
 /* Polaroid + Venn pages: each fills the window and its content sits centered between the top and bottom bars */
 .step.s-pol, .step.step-venn { scroll-snap-align: center; }
 .stage.compact .step:nth-child(1), .stage.compact .step:nth-child(2) { scroll-snap-align: none; }
-body.bars-on .step.s-pol, body.bars-on .step.step-venn { min-height: 100svh; padding-block: 72px 80px; }
+body.bars-on .step.s-land, body.bars-on .step.s-pol, body.bars-on .step.step-venn { min-height: 100svh; padding-block: 72px 80px; }
 body.bars-on .venn { max-height: calc(100svh - 250px); }
 /* smooth resize when the bars arrive */
 .venn { transition: max-height 1100ms cubic-bezier(.65,0,.35,1); }
@@ -83,6 +83,30 @@ body.bars-on .venn { max-height: calc(100svh - 250px); }
 .hello .dot-c { width: .62em; height: .62em; }
 
 .study { display: grid; gap: 18px; justify-items: center; }
+/* landing: name, then the three interests */
+.landing { display: grid; gap: clamp(14px, 2.6vh, 28px); justify-items: center; transition: gap 1100ms cubic-bezier(.65,0,.35,1); }
+.land-title { font-weight: 400; font-size: clamp(38px, 7vw, 86px); letter-spacing: -.035em; line-height: .95; transition: font-size 1100ms cubic-bezier(.65,0,.35,1); }
+.land-tag { font-size: clamp(21px, 2.5vw, 28px); line-height: 1.35; transition: font-size 1100ms cubic-bezier(.65,0,.35,1); }
+.land-tag b { font-weight: 600; }
+.s-land .polaroids { margin: 6px 0 14px; transition: margin 1100ms cubic-bezier(.65,0,.35,1); }
+/* full size at first; once the bars slide in, the landing settles into a calmer, smaller layout with more room */
+.s-land .pol.pol-mini, .s-land .pol.pol-square, .s-land .pol.pol-wide { transition: width 1100ms cubic-bezier(.65,0,.35,1), transform 250ms var(--ease) !important; }
+body.bars-on .landing { gap: clamp(22px, 4.5vh, 48px); }
+body.bars-on .land-title { font-size: clamp(34px, 5vw, 62px); }
+body.bars-on .land-tag { font-size: clamp(19px, 2vw, 23px); line-height: 1.4; }
+body.bars-on .s-land .polaroids { margin: 0; }
+body.bars-on .s-land .pol.pol-mini { width: clamp(70px, 11.5vw, 140px); }
+body.bars-on .s-land .pol.pol-square { width: clamp(86px, 14vw, 172px); }
+body.bars-on .s-land .pol.pol-wide { width: clamp(108px, 18vw, 220px); }
+.s-land .pol { opacity: 1 !important; transition: transform 250ms var(--ease) !important; cursor: pointer; } /* polaroids are simply there */
+.s-land .pol:hover, .s-land .pol:focus-visible { transform: rotate(var(--r)) translateY(-4px); outline: none; } /* each opens its category's projects */
+/* captions set in the page's own serif, laid over the blank strip at the bottom of each print */
+.s-land .pol .cap { font-family: var(--font-display); color: var(--ink); letter-spacing: 0; border: 0; margin: 0; padding: 0 6%;
+  font-size: var(--fit); line-height: 1.1; } /* sized from the print's own width, so it shrinks in step with it */
+.s-land .pol.pol-mini .cap, .s-land .pol.pol-wide .cap, .s-land .pol.pol-square .cap { transform: translateY(2px); } /* 2px below center */
+.s-land .pol.pol-mini { --fit: 10cqi; } .s-land .pol.pol-square { --fit: 8.1cqi; } .s-land .pol.pol-wide { --fit: 6.3cqi; }
+.land-name { font-size: var(--fs-line); }
+.land-big { font-weight: 400; font-size: clamp(36px, 6.4vw, 80px); letter-spacing: -.04em; line-height: 1; }
 .study .big { font-size: clamp(36px, 6.4vw, 80px); letter-spacing: -.04em; line-height: 1; max-width: 14ch; }
 .study .small { font-size: var(--fs-line); }
 /* intro flow: "Mechanical Engineering & Design"; once tightened (with "Annie So"): "Human-Centered Designer & Mechanical Engineer" */
@@ -142,6 +166,8 @@ body.bars-on .venn { max-height: calc(100svh - 250px); }
 .passion-tail { font-size: var(--fs-line); opacity: 0; transition: opacity 1200ms ease 4900ms; }
 .is-current .passion-tail { opacity: 1; }
 .passion-tail .serif { font-size: 1em; }
+/* polaroid page: no build-up animation, everything is simply there */
+.s-pol .pol, .s-pol .passion-tail { opacity: 1 !important; transition: none !important; }
 
 /* ---------- Venn ---------- */
 .venn-wrap { width: 100%; display: grid; gap: 6px; justify-items: center; }
@@ -292,7 +318,15 @@ body.bars-on .venn { max-height: calc(100svh - 250px); }
 .about-bio { display: grid; gap: 18px; max-width: 60ch; }
 .about-title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-line); }
 .bio { font-size: clamp(18px, 2vw, 22px); line-height: 1.5; margin: 0; }
-.currently { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 2vw, 22px); line-height: 1.5; }
+/* greeting: 10px larger than the bio, turning like a cube between languages every 3s */
+.greet { font-size: clamp(28px, calc(2vw + 10px), 32px); line-height: 1.25; margin: 0; }
+.greet .cube { display: inline-grid; perspective: 700px; height: 1.25em; }
+.greet .face { grid-area: 1 / 1; white-space: nowrap; transform-origin: 50% 50% -0.62em; backface-visibility: hidden; }
+.greet .face.out { animation: cube-out 650ms cubic-bezier(.65,0,.35,1) forwards; }
+.greet .face.in { animation: cube-in 650ms cubic-bezier(.65,0,.35,1) both; }
+@keyframes cube-out { from { transform: rotateX(0); opacity: 1; } to { transform: rotateX(90deg); opacity: 0; } }
+@keyframes cube-in { from { transform: rotateX(-90deg); opacity: 0; } to { transform: rotateX(0); opacity: 1; } }
+.currently { margin: 0; font-family: var(--font-display); font-size: clamp(13px, calc(2vw - 5px), 17px); line-height: 1.5; } /* 5px smaller than the bio */
 /* "this" pop-up: a polaroid that fades in; click anywhere outside it to close */
 dialog.wip { border: 0; padding: 0; background: transparent; overflow: visible; max-width: 100%; }
 dialog.wip::backdrop { background: rgb(3 25 39 / .35); }
@@ -517,7 +551,8 @@ footer { max-width: 1200px; margin: 0 auto; padding-block: 24px 64px; border-top
   transform: translateY(110%); transition: transform 1100ms cubic-bezier(.65,0,.35,1); }
 .bottombar.show { transform: none; }
 .bottombar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 10px; }
-.bb-name { font-family: var(--font-display); font-size: 18px; color: var(--ink); }
+.bb-name { font-family: var(--font-display); font-size: 18px; color: var(--ink); text-decoration: none; }
+a.bb-name:hover, a.bb-name:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .bb-links { display: grid; justify-items: end; gap: 2px; }
 .bb-links a, .bb-links button { font-family: var(--font-display); font-size: 16px; line-height: 1.3; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
 .bb-links a:hover, .bb-links button:hover, .bb-links a:focus-visible, .bb-links button:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -564,7 +599,7 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 <!-- ===== Bottom bar (appears with the top bar) ===== -->
 <div class="bottombar" id="bottombar" aria-label="Contact">
   <div class="bottombar-inner">
-    <span class="bb-name">Annie So</span>
+    <a class="bb-name" href="files/annieso-resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <div class="bb-links">
       <button type="button" id="copy-email" title="Copy email address">Email</button>
       <a href="https://www.linkedin.com/in/anniehbso/" target="_blank" rel="noopener">LinkedIn</a>
@@ -574,30 +609,15 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 
 <section class="stage" id="stage" aria-label="Introduction">
 
-  <div class="step" data-name="Hello">
-    <h1 class="hello">
-      <span class="row name-full">Hi, I’m Annie</span>
-      <span class="row name-short">Annie So</span>
-    </h1>
-  </div>
-
-  <div class="step" data-name="Studying">
-    <div class="study">
-      <p class="big"><span class="study-full">Mechanical Engineering &amp; Design</span><span class="study-short">Wearables<br>Machines<br>Experiences</span></p>
-      <p class="small"><span class="study-full">Student at <span class="serif">Stanford</span></span><span class="study-short">Making things people love to use</span></p>
-    </div>
-  </div>
-
-
-  <div class="step s-pol" data-name="Passions">
-    <div class="passion">
-      <p class="passion-lead">I’ve always been drawn to</p>
+  <div class="step s-land" data-name="Annie So">
+    <div class="landing">
+      <h1 class="land-title">Annie So</h1>
       <ul class="polaroids">
-        <li class="pol pol-mini" style="--r:-6deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-meche.jpg" alt="Mechanical Engineering: Annie as a kid, building a Lego figure"></li>
-        <li class="pol pol-square" style="--r:3deg;--ct:77%;--cb:1%"><img class="pol-img" src="img/pol-wearables.jpg" alt="Wearables: Annie as a kid, laying out dolls in their dresses"></li>
-        <li class="pol pol-wide" style="--r:4deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-cx.jpg" alt="Customer Experience: Annie as a kid in a hanbok, carefully carrying a mug"></li>
+        <li class="pol pol-mini" data-set="me" role="button" tabindex="0" aria-label="See mechanical engineering projects" style="--r:-6deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-meche-blank.jpg" alt="Mechanical Engineering: Annie as a kid, building a Lego figure"><span class="cap">Engineering</span></li>
+        <li class="pol pol-square" data-set="wear" role="button" tabindex="0" aria-label="See wearables projects" style="--r:3deg;--ct:77%;--cb:1%"><img class="pol-img" src="img/pol-wearables-blank.jpg" alt="Wearables: Annie as a kid, laying out dolls in their dresses"><span class="cap">Wearables</span></li>
+        <li class="pol pol-wide" data-set="ux" role="button" tabindex="0" aria-label="See customer experience projects" style="--r:4deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-cx-blank.jpg" alt="Customer Experience: Annie as a kid in a hanbok, carefully carrying a mug"><span class="cap">Customer Experience</span></li>
       </ul>
-      <p class="passion-tail">and where they meet, <strong>human-centered design</strong></p>
+      <p class="land-tag"><b>human-centered designer</b><br>making things people love to use</p>
     </div>
   </div>
 
@@ -651,8 +671,10 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 <section class="section about" id="about" aria-label="About">
   <div class="about-top">
     <div class="about-bio">
+      <p class="greet" aria-label="Hello"><span class="cube" id="greet-cube" aria-hidden="true"><span class="face">안녕하세요!</span></span></p>
+      <p class="bio">I’m Annie, a Stanford student studying Mechanical Engineering &amp; Design.</p>
       <p class="bio">I was born in Seoul, grew up in Los Angeles, and am now based at Stanford. I speak Korean and English, and I’m working on a third: French!</p>
-      <p class="bio">In my free time, I like to play the <button type="button" class="hob" data-hob="cello" aria-expanded="false" aria-controls="hob-cello">cello</button> and <button type="button" class="hob" data-hob="draw" aria-expanded="false" aria-controls="hob-draw">draw</button>.</p>
+      <p class="bio">I love making things for people, whether that’s a robotic mechanism, hand-sewn pouch, or a cup of coffee at On Call Café. In my free time, I like to play the <button type="button" class="hob" data-hob="cello" aria-expanded="false" aria-controls="hob-cello">cello</button> and <button type="button" class="hob" data-hob="draw" aria-expanded="false" aria-controls="hob-draw">draw</button>!</p>
       <p class="currently">(Also currently working on <button type="button" class="hob" id="wip-btn" aria-haspopup="dialog">this</button>)</p>
     </div>
     <figure class="portrait">
@@ -747,10 +769,10 @@ const PROJECTS = [
   { id: "speac",    title: "SPEAC",                     sets: ["wear","me"], first: true,
     year: "2024",
     skills: [
-      ["Human-Centered Design", "SPEAC was developed around the goal of making communication more accessible for nonverbal individuals. Throughout the design process, we prioritized intuitive interactions, comfort, and wearability to create a device that could integrate naturally into everyday life."],
-      ["Wearable Technology & Soft Electronics", "I worked on integrating conductive textiles and capacitive touch sensors into a wearable sleeve, translating physical interactions into audio outputs. This required balancing the electrical functionality of the device with the flexibility and comfort of a textile-based system."],
-      ["Prototyping", "Through iterative prototyping, I explored different materials, sensor configurations, and construction methods to develop a functional wearable device. Each iteration helped address practical challenges in sensor responsiveness, physical construction, and overall usability."],
-      ["Systems Integration", "Developing SPEAC required bringing together textile fabrication, sensing circuitry, and audio feedback into one cohesive system. I gained experience navigating the dependencies between hardware components and ensuring that individual subsystems worked together reliably."],
+      ["Human-Centered Design", "SPEAC (Sleeve-Providing Ergonomic Assistant Communication) is a wearable tactile communication device that was developed around the goal of making communication more accessible for nonverbal individuals. Communication devices widely available on the market are large and clunky, making it inconvenient for users to carry and use. Throughout the design process, I prioritized intuitive interactions, comfort, and wearability to create a device that could integrate naturally into everyday life."],
+      ["Wearable Technology & Soft Electronics", "The basis of the project lay in integrating capacitive touch sensors and circuitry into a wearable sleeve, translating physical interactions into audio outputs. This required balancing the electrical functionality of the device with the flexibility and comfort of a textile-based system."],
+      ["Prototyping", "Through iterative prototyping, I explored different materials, sensor configurations, and construction methods to develop a functional yet comfortable wearable device, using Raspberry Pi and Arduino to prototype, finding small speakers and batteries that could be used all day, and learning how to create soft circuits using conductive fabric and steel thread. Each iteration helped address practical challenges in sensor responsiveness, physical construction, and overall usability."],
+      ["Systems Integration", "Developing SPEAC required bringing together softgoods fabrication, sensor circuitry integration, and user input into one cohesive system. I gained experience navigating the dependencies between hardware components and ensuring that individual subsystems worked together reliably."],
     ],
     cutout: "img/cut-speac.png", tilt: 0, cutoutFit: "height", cutoutWPanel: "34%", /* arm runs top-to-bottom, flush with the card */
     files: [
@@ -1053,6 +1075,27 @@ venn.addEventListener("click", e => {
   goProjects();
 });
 
+/* About greeting: 안녕하세요 → Hello → Bonjour, a vertical cube turn every 3 seconds */
+{
+  const cube = $("#greet-cube"), words = ["안녕하세요!", "Hello!", "Bonjour!"];
+  let gi = 0;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+    gi = (gi + 1) % words.length;
+    const old = cube.querySelector(".face:not(.out)"), next = document.createElement("span");
+    next.className = "face in"; next.textContent = words[gi];
+    old.classList.remove("in"); old.classList.add("out");
+    cube.appendChild(next);
+    setTimeout(() => old.remove(), 700);
+  }, 3000);
+}
+
+/* Landing polaroids: each opens the project cards for its category */
+document.querySelectorAll(".s-land .pol[data-set]").forEach(p => {
+  const go = () => { setFilter(p.dataset.set); goProjects(); };
+  p.addEventListener("click", go);
+  p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+});
+
 /* Venn category titles: open the project cards for that category */
 document.querySelectorAll(".venn .set-label[data-set]").forEach(t => {
   const go = e => { e.stopPropagation(); setFilter(t.dataset.set); goProjects(); };
@@ -1068,29 +1111,10 @@ function reveal(s) {
   s.classList.add("is-current");
   // only after the visitor has actually scrolled/tapped: tighten the intro once they move past it.
   // Before any scroll, "Hi, I'm Annie" stays (e.g. when the page reopens partway down).
-  if (userInteracted && (s === steps[2] || s === steps[3])) compact();
-  if (s === steps[steps.length - 1]) {
-    setTimeout(() => { if (userInteracted || autoIdx >= AUTO.length - 1) compact(); }, 2800); // after the Venn finishes drawing
-    setTimeout(showHint, 3000);
-  }
+  if (s === steps[steps.length - 1]) setTimeout(showHint, 3000); // the Venn's hint, once it has drawn
 }
-function compact() {
-  const stage = $("#stage"); if (stage.classList.contains("compact")) return;
-  const anchor = steps[steps.length - 1], before = anchor.getBoundingClientRect().top;
-  stage.classList.add("compact"); document.documentElement.classList.add("compact");
-  centerIntro();
-  scrollBy(0, anchor.getBoundingClientRect().top - before); // keep the Venn where it was on screen
-}
-/* Keep "Annie So" + studies block vertically centered in the window at any size */
-function centerIntro() {
-  const stage = $("#stage"); if (!stage.classList.contains("compact")) return;
-  const a = steps[0].firstElementChild.getBoundingClientRect().height;
-  const b = steps[1].firstElementChild.getBoundingClientRect().height;
-  const gap = 18, free = Math.max(48, (innerHeight - (a + b + gap)) / 2);
-  stage.style.setProperty("--h1", `${free + a + gap / 2}px`);
-  stage.style.setProperty("--h2", `${free + b + gap / 2}px`);
-}
-addEventListener("resize", centerIntro);
+function compact() {} // (intro storytelling removed: nothing to tighten)
+function centerIntro() {}
 function startReveal() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { steps.forEach(reveal); return; }
   const io = new IntersectionObserver(entries => entries.forEach(en => {
@@ -1102,7 +1126,7 @@ function startReveal() {
 /* Auto-scroll: after each page's hold time, glide down to the next page.
    Stops for good as soon as the visitor scrolls, taps, or presses a key. */
 const SCROLL_MS = 1400;
-let autoIdx = 0, autoTimer = null, autoOn = true, raf = null;
+let autoIdx = 0, autoTimer = null, autoOn = false, raf = null; // no autoplay: the landing page simply sits there
 /* the autoplay path: intro → studies → polaroids → Venn (About sits after the projects, outside the flow) */
 const AUTO = steps;
 const root = document.documentElement;
@@ -1128,8 +1152,6 @@ function scheduleNext(delay) {
 }
 function stopAuto() {
   userInteracted = true;
-  steps[2].classList.add("instant"); // polaroid page: skip the one-by-one animation
-  if (steps[2].classList.contains("is-current")) compact(); // already past the intro
   if (!autoOn) return;
   autoOn = false; clearTimeout(autoTimer); cancelAnimationFrame(raf); root.style.scrollSnapType = "";
 }
@@ -1144,13 +1166,11 @@ function gentleSnap() {
   if (noAutoSnap.matches) return;
   if (autoOn && autoIdx < AUTO.length - 1) return;         // the intro autoplay is driving the scroll
   if (document.querySelector("dialog[open]")) return;        // a panel or pop-up is open
-  const vh = innerHeight, compactOn = $("#stage").classList.contains("compact");
+  const vh = innerHeight;
   let best = null;
-  steps.forEach((s, i) => {
-    // tightened intro: "Annie So" + studies form one full-screen page (sized so its block is centered when it starts at the top)
-    if (compactOn && i === 1) return;
+  steps.forEach(s => { // landing + Venn: each settles centered in the window
     const r = s.getBoundingClientRect();
-    const delta = i >= 2 ? (r.top + r.height / 2) - vh / 2 : r.top;
+    const delta = (r.top + r.height / 2) - vh / 2;
     if (best === null || Math.abs(delta) < Math.abs(best)) best = delta;
   });
   // About page: settle with its top tucked right under the top bar so it fills the view
@@ -1188,10 +1208,7 @@ addEventListener("scroll", () => { if (snapping) return; clearTimeout(snapT); sn
   if (snapping) { snapping = false; cancelAnimationFrame(snapRaf); }
   clearTimeout(snapT); clearTimeout(goT); // the visitor took over the scroll
 }, { passive: true }));
-function startAuto() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || scrollY > 10) { autoOn = false; steps[2].classList.add("instant"); return; }
-  scheduleNext(STEP_TIMES[0]);
-}
+function startAuto() { autoOn = false; }
 
 /* ---------- Index ---------- */
 const smoothMo = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -1577,10 +1594,10 @@ document.querySelectorAll(".hob-close").forEach(b => b.addEventListener("click",
 /* ---------- Top nav + contact ---------- */
 const nav = $("#topnav"), projectsEl = $("#projects");
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-let navShown = false; // once the bar has appeared, it stays for the rest of the visit
+let navShown = false; // the bars slide in on the first scroll down, then stay
 function updateNav() {
   const inProjects = projectsEl.getBoundingClientRect().top < innerHeight * 0.6;
-  if (inProjects) navShown = true;
+  if (inProjects || scrollY > 8) navShown = true;
   nav.classList.toggle("show", navShown);
   $("#bottombar").classList.toggle("show", navShown);
   document.body.classList.toggle("bars-on", navShown);
