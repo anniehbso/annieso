@@ -62,11 +62,11 @@ body { overflow-x: clip; }
 
 /* "I can ___ it." — typewriter screen */
 .can-big { font-family: var(--font-display); font-size: clamp(34px, 6.4vw, 64px); line-height: 1.1; margin: 0; color: var(--ink); }
-.can-verb { font-style: italic; border-right: 2px solid var(--ink); padding-right: 2px; animation: can-blink 1s steps(1) infinite; cursor: pointer; user-select: none; }
-.can-verb:hover, .can-verb:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; outline: none; }
-@keyframes can-blink { 50% { border-color: transparent; } }
+.can-verb { font-style: italic; color: var(--can-c, var(--ink)); border-right: 2px solid var(--can-c, var(--ink)); padding-right: 2px; animation: can-blink 1s steps(1) infinite; cursor: pointer; user-select: none; }
+.can-verb:focus-visible { outline: none; }
+@keyframes can-blink { 50% { border-right-color: transparent; } }
 .can-one { font-family: var(--font-mono); font-size: clamp(12.5px, 1.4vw, 14px); line-height: 1.6; color: var(--ink); max-width: 48ch; margin: 20px auto 0; min-height: 3.2em; transition: opacity .3s; }
-.can-one a { color: var(--ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; opacity: .75; }
+.can-one a { color: var(--can-c, var(--ink)); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; opacity: .75; }
 .can-one a:hover { opacity: 1; }
 .step { position: relative; min-height: 100svh; padding-block: 64px; display: grid; place-items: center; text-align: center; scroll-snap-align: start; }
 /* After the intro finishes, pages tighten up */
@@ -320,7 +320,10 @@ body.bars-on .s-land .pol.pol-wide { width: clamp(108px, 18vw, 220px); }
 .exp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 22px; gap: 6px 20px; align-items: baseline; width: 100%;
   padding: 16px 2px; background: none; border: 0; text-align: left; color: var(--ink); cursor: pointer; font: inherit; }
 .exp-org { font-family: var(--font-display); font-size: clamp(19px, 2vw, 22px); line-height: 1.25; }
-.exp-row:hover .exp-org, .exp-row:focus-visible .exp-org { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.exp-org, .exp-meta, .exp-go { transition: color 300ms ease, transform 250ms var(--ease); }
+.exp-row:hover .exp-org, .exp-row:hover .exp-meta, .exp-row:hover .exp-go,
+.exp-row:focus-visible .exp-org, .exp-row:focus-visible .exp-meta, .exp-row:focus-visible .exp-go { color: var(--xc, var(--ink)); } /* hover: each row takes its own ink */
+.exp-row:hover .exp-tag, .exp-row:focus-visible .exp-tag { border-color: var(--xc, var(--ink)); }
 .exp-meta { font-family: var(--font-mono); font-size: 12px; text-align: right; line-height: 1.5; }
 .exp-go { font-family: var(--font-mono); font-size: 13px; text-align: right; transition: transform 250ms var(--ease); }
 .exp-row:hover .exp-go { transform: translateX(3px); }
@@ -337,6 +340,9 @@ body.bars-on .s-land .pol.pol-wide { width: clamp(108px, 18vw, 220px); }
 /* ---------- About ---------- */
 #projects { padding-bottom: 26px; border-bottom: 1px solid transparent; } /* invisible divider after the cards: keeps the window's height/position, no line */
 /* About fills the screen between the top and bottom bars, content centered, like the intro pages */
+.land-title a { color: inherit; text-decoration: none; }
+.land-title a:focus-visible { outline: none; }
+.land-title a span { transition: color 300ms ease; } /* hover: each letter picks up a category color in turn */
 /* About is its own page (annieso.com/about): hidden on the main site, and the only thing shown on /about */
 body:not(.about-only) #about { display: none; }
 body.about-only #stage, body.about-only #projects, body.about-only #experience { display: none; }
@@ -586,10 +592,13 @@ footer { max-width: 1200px; margin: 0 auto; padding-block: 24px 64px; border-top
 .bottombar.show { transform: none; }
 .bottombar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 10px; }
 .bb-name { font-family: var(--font-display); font-size: 18px; color: var(--ink); text-decoration: none; }
-a.bb-name:hover, a.bb-name:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.bb-name, .bb-links a, .bb-links button { transition: color 300ms ease; }
+/* hover: each bottom-bar link takes its own ink */
+a.bb-name:hover, a.bb-name:focus-visible { color: #7A1F2B; outline: none; }                 /* burgundy */
 .bb-links { display: grid; justify-items: end; gap: 2px; }
 .bb-links a, .bb-links button { font-family: var(--font-display); font-size: 16px; line-height: 1.3; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
-.bb-links a:hover, .bb-links button:hover, .bb-links a:focus-visible, .bb-links button:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+#copy-email:hover, #copy-email:focus-visible { color: #5E6B2E; outline: none; }        /* olive */
+.bb-links a:hover, .bb-links a:focus-visible { color: #457A7D; outline: none; }          /* teal */
 body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom, 0px))); } /* exactly the bottom bar's height, so the gap above its line matches the 40px above the portrait */
 
 /* Toast */
@@ -606,7 +615,13 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 .topnav.show { transform: none; }
 .topnav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: clamp(24px, 5vw, 48px); padding-block: 14px; }
 .topnav button { background: none; border: 0; cursor: pointer; padding: 2px 0; font-family: var(--font-display); font-size: 18px; color: var(--ink); }
-.topnav button:hover, .topnav button[aria-current="true"] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.topnav button { transition: color 300ms ease; }
+.topnav button[aria-current="true"] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+/* hover: each menu item takes its own ink */
+.topnav button[data-go="stage"]:hover, .topnav button[data-go="stage"]:focus-visible { color: #A0465A; }      /* rosewood */
+.topnav button[data-go="projects"]:hover, .topnav button[data-go="projects"]:focus-visible { color: #5E6B2E; }   /* olive */
+.topnav button[data-go="experience"]:hover, .topnav button[data-go="experience"]:focus-visible { color: #7A1F2B; } /* burgundy */
+.topnav button[data-go="about"]:hover, .topnav button[data-go="about"]:focus-visible { color: #457A7D; }      /* teal */
 #projects, #contact { scroll-margin-top: 72px; }
 
 @media (max-width: 560px) {
@@ -646,7 +661,7 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 
   <div class="step s-land" data-name="Annie So">
     <div class="landing">
-      <h1 class="land-title">Annie So</h1>
+      <h1 class="land-title"><a href="/about" id="land-about" title="About me" aria-label="Annie So, about me">Annie So</a></h1>
       <ul class="polaroids">
         <li class="pol pol-mini" data-set="me" role="button" tabindex="0" aria-label="See mechanical engineering projects" style="--r:-6deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-meche-blank.jpg" alt="Mechanical Engineering: Annie as a kid, building a Lego figure"><span class="cap">Engineering</span></li>
         <li class="pol pol-square" data-set="wear" role="button" tabindex="0" aria-label="See wearables projects" style="--r:3deg;--ct:77%;--cb:1%"><img class="pol-img" src="img/pol-wearables-blank.jpg" alt="Wearables: Annie as a kid, laying out dolls in their dresses"><span class="cap">Wearables</span></li>
@@ -1148,10 +1163,10 @@ document.querySelectorAll(".s-land .pol[data-set]").forEach(p => {
    hovering pauses; "see projects →" opens the matching projects. EDIT the lines here. */
 (() => {
   const CAN = [
-    { verb: "engineer",   line: "Turn rough ideas into mechanisms that are precise, sturdy, and work every time.", go: { filter: "me" } },
-    { verb: "build",      line: "Sew, machine, solder and prototype by hand, from cardboard to aluminum to fabric.", go: { fam: "technical", skill: "prototyping" } },
-    { verb: "understand", line: "Listen first, so every design starts from a real person\u2019s need.", go: { filter: "all" } },
-    { verb: "own",        line: "Lead teams, plan timelines, and see a project through from sketch to finish.", go: { fam: "interpersonal", skill: "leadership" } },
+    { verb: "engineer",   color: "#5E6B2E", line: "Turn rough ideas into mechanisms that are precise, sturdy, and work every time.", go: { filter: "me" } },
+    { verb: "build",      color: "#7A1F2B", line: "Sew, machine, solder and prototype by hand, from cardboard to aluminum to fabric.", go: { fam: "technical", skill: "prototyping" } },
+    { verb: "understand", color: "#457A7D", line: "Listen first, so every design starts from a real person\u2019s need.", go: { filter: "all" } },
+    { verb: "own",        color: "#A0465A", line: "Lead teams, plan timelines, and see a project through from sketch to finish.", go: { fam: "interpersonal", skill: "leadership" } },
   ];
   const TYPE_MS = 110, ERASE_MS = 42, HOLD_MS = 3400;
   const vb = $("#can-verb"), one = $("#can-one"), box = document.querySelector(".s-can .can");
@@ -1162,7 +1177,7 @@ document.querySelectorAll(".s-land .pol[data-set]").forEach(p => {
   async function show(k, my) {
     one.style.opacity = 0;
     for (let n = vb.textContent.length; n >= 0; n--) { if (my !== tok) return; vb.textContent = vb.textContent.slice(0, n); await wait(ERASE_MS); }
-    i = k; const w = CAN[k].verb;
+    i = k; const w = CAN[k].verb; box.style.setProperty("--can-c", CAN[k].color); // each verb types in its own ink
     for (let n = 1; n <= w.length; n++) { if (my !== tok) return; vb.textContent = w.slice(0, n); await wait(TYPE_MS); }
     one.innerHTML = `${CAN[k].line} <a href="#projects" data-k="${k}">see projects →</a>`; one.style.opacity = 1;
   }
@@ -1187,19 +1202,19 @@ document.querySelectorAll(".s-land .pol[data-set]").forEach(p => {
 
 /* Select experiences: each row opens its write-up in the project panel */
 const EXPERIENCE = [ /* { org, role, years, line, id (panel to open), project (also a project page) } — EDIT these */
-  { org: "Feig Lab, Stanford", role: "Research Assistant", years: "2026", id: "feig", project: true,
+  { org: "Feig Lab, Stanford", color: "#5E6B2E", role: "Research Assistant", years: "2026", id: "feig", project: true,
     line: "Developed hydrogel-based textiles for passive body cooling, from formulation to a full garment prototype." },
-  { org: "Stanford Management Group", role: "Consultant", years: "2026–Present", id: "smg",
+  { org: "Stanford Management Group", color: "#7A1F2B", role: "Consultant", years: "2026–Present", id: "smg",
     line: "More coming soon." },
-  { org: "On Call Café", role: "Jr. Captain of Community & Culture · Shift Lead", years: "2025–Present", id: "oncall",
+  { org: "On Call Café", color: "#457A7D", role: "Jr. Captain of Community & Culture · Shift Lead", years: "2025–Present", id: "oncall",
     line: "Plan events with d.school professors, Figma, SpaceX AI and student filmmakers, and keep a team of baristas feeling at home." },
-  { org: "Stanford Tour Guides", role: "Campus Tour Guide", years: "2026–Present", id: "tours",
+  { org: "Stanford Tour Guides", color: "#A0465A", role: "Campus Tour Guide", years: "2026–Present", id: "tours",
     line: "Often the first face prospective students meet at Stanford; I make sure it's a warm one." },
-  { org: "FIRST Robotics", role: "Team President · Mechanism Lead · Drive Coach", years: "2021–2025", id: "frc", project: true,
+  { org: "FIRST Robotics", color: "#5E6B2E", role: "Team President · Mechanism Lead · Drive Coach", years: "2021–2025", id: "frc", project: true,
     line: "Led an 80-person team, built our 2023 robot's indexer, and secured sponsors like Boeing and RTX." },
 ];
 $("#exp-list").innerHTML = EXPERIENCE.map(x => `
-  <li><button type="button" class="exp-row" data-id="${x.id}">
+  <li><button type="button" class="exp-row" data-id="${x.id}" style="--xc:${x.color}">
     <span class="exp-org">${x.org}${x.project ? `<span class="exp-tag">project</span>` : ""}</span>
     <span class="exp-meta">${x.role}<br>${x.years}</span>
     <span class="exp-go" aria-hidden="true">›</span>
@@ -1761,6 +1776,16 @@ function setRoute(about, then) {
   if (then) requestAnimationFrame(() => requestAnimationFrame(then));
 }
 addEventListener("popstate", applyRoute);
+(() => {
+  const a = $("#land-about"), INKS = ["#7A1F2B", "#5E6B2E", "#457A7D"]; /* burgundy, olive, teal */
+  a.innerHTML = [...a.textContent].map(ch => `<span aria-hidden="true">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+  const L = [...a.children]; let tm = [];
+  const on = () => { tm.forEach(clearTimeout); tm = L.map((sp, k) => setTimeout(() => sp.style.color = INKS[k % 3], k * 45)); };
+  const off = () => { tm.forEach(clearTimeout); tm = L.map((sp, k) => setTimeout(() => sp.style.color = "", k * 30)); };
+  a.addEventListener("mouseenter", on); a.addEventListener("focus", on);
+  a.addEventListener("mouseleave", off); a.addEventListener("blur", off);
+})();
+$("#land-about").addEventListener("click", e => { e.preventDefault(); openHob(null); setRoute(true); scrollTo(0, 0); }); // landing name → About
 addEventListener("hashchange", applyRoute);
 
 nav.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
