@@ -60,6 +60,14 @@ body { overflow-x: clip; }
 .bar .lbl.swap { opacity: 0; transform: translateY(-6px); }
 .bar .caps { text-transform: uppercase; letter-spacing: .02em; }
 
+/* "I can ___ it." — typewriter screen */
+.can-big { font-family: var(--font-display); font-size: clamp(34px, 6.4vw, 64px); line-height: 1.1; margin: 0; color: var(--ink); }
+.can-verb { font-style: italic; border-right: 2px solid var(--ink); padding-right: 2px; animation: can-blink 1s steps(1) infinite; cursor: pointer; user-select: none; }
+.can-verb:hover, .can-verb:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; outline: none; }
+@keyframes can-blink { 50% { border-color: transparent; } }
+.can-one { font-family: var(--font-mono); font-size: clamp(12.5px, 1.4vw, 14px); line-height: 1.6; color: var(--ink); max-width: 48ch; margin: 20px auto 0; min-height: 3.2em; transition: opacity .3s; }
+.can-one a { color: var(--ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; opacity: .75; }
+.can-one a:hover { opacity: 1; }
 .step { position: relative; min-height: 100svh; padding-block: 64px; display: grid; place-items: center; text-align: center; scroll-snap-align: start; }
 /* After the intro finishes, pages tighten up */
 /* only the name and studies pages pull together; polaroids and Venn keep their full screens */
@@ -141,7 +149,7 @@ body.bars-on .s-land .pol.pol-wide { width: clamp(108px, 18vw, 220px); }
 .pol.pol-mini, .pol.pol-square, .pol.pol-wide { container-type: inline-size; }
 .pol.pol-mini { --fit: 10.5cqi; }   /* "Engineering" (longest line) */
 .pol.pol-square { --fit: 12cqi; }   /* "Wearables" */
-.pol.pol-wide { --fit: 7.2cqi; }    /* "Customer Experience" */
+.pol.pol-wide { --fit: 7.2cqi; }    /* "User Experience" */
 .pol .photo .mono { display: none; }
 .pol .cap { font-family: var(--font-mono); font-weight: 400; color: #031927; font-size: clamp(11px, 1.4vw, 17px);
   letter-spacing: -.01em; line-height: 1.15; text-align: center; padding: 7% 4% 8%; border-top: 1px solid #EDECE8; margin-top: 5.5%; }
@@ -302,6 +310,23 @@ body.bars-on .s-land .pol.pol-wide { width: clamp(108px, 18vw, 220px); }
 .card .window.rect { width: 64%; height: 64%; }
 .card .window.pill { border-radius: 999px; width: 70%; height: 38%; }
 .card .window.arch { border-radius: 999px 999px 0 0; width: 56%; height: 66%; }
+.card .feat { position: absolute; top: 10px; left: 10px; z-index: 3; font-family: var(--font-mono); font-size: 11px; color: var(--ink);
+  background: #FBF1EB; border-radius: 999px; padding: 2px 9px; }
+/* Select experiences */
+#experience { scroll-margin-top: var(--nvh, 64px); padding-top: 56px; gap: 0; }
+.exp-kick { color: var(--ink); font-size: 13px; letter-spacing: .04em; margin: 0 0 10px; }
+.exp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.exp-list li { border-bottom: 1px solid var(--hair); }
+.exp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 22px; gap: 6px 20px; align-items: baseline; width: 100%;
+  padding: 16px 2px; background: none; border: 0; text-align: left; color: var(--ink); cursor: pointer; font: inherit; }
+.exp-org { font-family: var(--font-display); font-size: clamp(19px, 2vw, 22px); line-height: 1.25; }
+.exp-row:hover .exp-org, .exp-row:focus-visible .exp-org { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.exp-meta { font-family: var(--font-mono); font-size: 12px; text-align: right; line-height: 1.5; }
+.exp-go { font-family: var(--font-mono); font-size: 13px; text-align: right; transition: transform 250ms var(--ease); }
+.exp-row:hover .exp-go { transform: translateX(3px); }
+.exp-one { grid-column: 1 / -1; font-size: 15px; line-height: 1.55; margin: 0; max-width: 64ch; }
+.exp-tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; border: 1px solid var(--ink); border-radius: 999px; padding: 1px 7px; margin-left: 10px; vertical-align: 3px; }
+@media (max-width: 600px) { .exp-row { grid-template-columns: minmax(0, 1fr) 18px; } .exp-meta { grid-column: 1; text-align: left; } }
 .card .tab { position: absolute; width: 26px; height: 26px; right: -10px; bottom: -10px; z-index: 2; }
 .card:hover .window, .card:focus-visible .window { transform: scale(1.04); }
 .card .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; }
@@ -312,6 +337,10 @@ body.bars-on .s-land .pol.pol-wide { width: clamp(108px, 18vw, 220px); }
 /* ---------- About ---------- */
 #projects { padding-bottom: 26px; border-bottom: 1px solid transparent; } /* invisible divider after the cards: keeps the window's height/position, no line */
 /* About fills the screen between the top and bottom bars, content centered, like the intro pages */
+/* About is its own page (annieso.com/about): hidden on the main site, and the only thing shown on /about */
+body:not(.about-only) #about { display: none; }
+body.about-only #stage, body.about-only #projects, body.about-only #experience { display: none; }
+body.about-only #about { min-height: 100svh; padding-top: calc(var(--nvh, 64px) + 48px); }
 #about { scroll-margin-top: var(--nvh, 64px); padding-top: 40px; padding-bottom: 40px; gap: 0;
   min-height: calc(100svh - var(--nvh, 64px) - var(--bbh, 72px)); align-content: center; }
 .about-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; } /* bio centered against the portrait */
@@ -507,15 +536,20 @@ dialog.drawer::backdrop { background: rgb(26 24 22 / .35); }
 .folder-info { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: center; }
 .folder-info .f-name, .folder-info .f-meta { grid-column: 1; overflow-wrap: break-word; }
 .folder-info .f-actions { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.placeholder { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 60ch; }
+.placeholder { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 60ch; white-space: pre-line; }
 .meta[hidden] { display: none; }
 /* swatch book */
 .d-book { display: grid; gap: 12px; padding-top: 6px; }
 .d-book[hidden] { display: none; }
-.d-book-pg { background: none; border: 0; padding: 0; cursor: pointer; display: block; width: 100%; }
-.d-book-pg img { display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: 4px;
-  transition: opacity 180ms ease, transform 180ms ease; }
-.d-book-pg img.turning { opacity: 0; transform: translateX(-10px); }
+.d-book-pg { background: none; border: 0; padding: 0; cursor: pointer; display: grid; width: 100%; perspective: 1100px; }
+/* pages are stacked in one cell; a turned page lifts up over the top binding (rings) */
+.d-book-pg img { grid-area: 1 / 1; display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: 4px;
+  transform-origin: 50% 0; backface-visibility: hidden; opacity: 0;
+  transition: transform 700ms cubic-bezier(.55,0,.25,1), opacity 300ms ease; }
+.d-book-pg img.cur { opacity: 1; transition: transform 700ms cubic-bezier(.55,0,.25,1), opacity 300ms ease 250ms; }
+.d-book-pg img.up { transform: rotateX(165deg); opacity: 0; transition: transform 700ms cubic-bezier(.55,0,.25,1), opacity 200ms ease 420ms; }
+.d-book-ctl .f-btn:disabled { opacity: .3; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .d-book-pg img, .d-book-pg img.cur, .d-book-pg img.up { transition: opacity 200ms ease; transform: none; } }
 .d-book-ctl { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .d-book-ctl .f-btn { min-width: 40px; }
 .d-book-cap { color: var(--ink); text-align: center; }
@@ -592,6 +626,7 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
   <div class="topnav-inner">
     <button type="button" data-go="stage">Home</button>
     <button type="button" data-go="projects">Projects</button>
+    <button type="button" data-go="experience">Experience</button>
     <button type="button" data-go="about">About</button>
   </div>
 </nav>
@@ -615,9 +650,16 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
       <ul class="polaroids">
         <li class="pol pol-mini" data-set="me" role="button" tabindex="0" aria-label="See mechanical engineering projects" style="--r:-6deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-meche-blank.jpg" alt="Mechanical Engineering: Annie as a kid, building a Lego figure"><span class="cap">Engineering</span></li>
         <li class="pol pol-square" data-set="wear" role="button" tabindex="0" aria-label="See wearables projects" style="--r:3deg;--ct:77%;--cb:1%"><img class="pol-img" src="img/pol-wearables-blank.jpg" alt="Wearables: Annie as a kid, laying out dolls in their dresses"><span class="cap">Wearables</span></li>
-        <li class="pol pol-wide" data-set="ux" role="button" tabindex="0" aria-label="See customer experience projects" style="--r:4deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-cx-blank.jpg" alt="Customer Experience: Annie as a kid in a hanbok, carefully carrying a mug"><span class="cap">Customer Experience</span></li>
+        <li class="pol pol-wide" data-set="ux" role="button" tabindex="0" aria-label="See user experience projects" style="--r:4deg;--ct:82%;--cb:1%"><img class="pol-img" src="img/pol-cx-blank.jpg" alt="User Experience: Annie as a kid in a hanbok, carefully carrying a mug"><span class="cap">User Experience</span></li>
       </ul>
       <p class="land-tag"><b>human-centered designer</b><br>making things people love to use</p>
+    </div>
+  </div>
+
+  <div class="step s-can" data-name="I can">
+    <div class="can">
+      <p class="can-big">I can <span class="can-verb" id="can-verb" role="button" tabindex="0" title="click for another" aria-label="Show another"></span> it.</p>
+      <p class="can-one" id="can-one" aria-live="polite"></p>
     </div>
   </div>
 
@@ -633,7 +675,7 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
         <g class="fade">
           <text class="set-label" data-set="wear" role="button" tabindex="0" x="300" y="31" text-anchor="middle">WEARABLES</text>
           <text class="set-label" data-set="me" role="button" tabindex="0" x="165" y="549" text-anchor="middle"><tspan x="165">MECHANICAL</tspan><tspan x="165" dy="20">ENGINEERING</tspan></text>
-          <text class="set-label" data-set="ux" role="button" tabindex="0" x="435" y="549" text-anchor="middle"><tspan x="435">CUSTOMER</tspan><tspan x="435" dy="20">EXPERIENCE</tspan></text>
+          <text class="set-label" data-set="ux" role="button" tabindex="0" x="435" y="549" text-anchor="middle"><tspan x="435">USER</tspan><tspan x="435" dy="20">EXPERIENCE</tspan></text>
         </g>
         <g class="fade late" id="venn-items"></g>
       </svg>
@@ -666,6 +708,12 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
   </div></div>
 </section>
 
+
+<!-- ===== Experience ===== -->
+<section class="section" id="experience" aria-label="Experience">
+  <p class="exp-kick mono">select experiences</p>
+  <ul class="exp-list" id="exp-list"></ul>
+</section>
 
 <!-- ===== About ===== -->
 <section class="section about" id="about" aria-label="About">
@@ -727,11 +775,11 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
     </div>
     <p class="placeholder" id="d-body"></p>
     <div class="d-book" id="d-book" hidden>
-      <button type="button" class="d-book-pg" id="d-book-pg" aria-label="Next swatch"><img id="d-book-img" alt=""></button>
+      <button type="button" class="d-book-pg" id="d-book-pg" aria-label="Turn the page"></button>
       <div class="d-book-ctl">
-        <button type="button" class="f-btn" data-b="-1" aria-label="Previous swatch">←</button>
-        <span class="d-book-cap mono" id="d-book-cap"></span>
-        <button type="button" class="f-btn" data-b="1" aria-label="Next swatch">→</button>
+        <button type="button" class="f-btn" data-b="-1" aria-label="Previous swatch (flip back down)">↓</button>
+        <span class="d-book-cap mono" id="d-book-cap" aria-live="polite"></span>
+        <button type="button" class="f-btn" data-b="1" aria-label="Next swatch (flip up)">↑</button>
       </div>
     </div>
     <div class="d-skillblocks" id="d-skillblocks"></div>
@@ -749,11 +797,11 @@ body.bars-on { padding-bottom: var(--bbh, calc(72px + env(safe-area-inset-bottom
 const SETS = {
   me:   { label: "Mechanical Engineering", num: "01", color: "var(--me)" },
   wear: { label: "Wearables",  num: "02", color: "var(--wear)" },
-  ux:   { label: "Customer Experience",    num: "03", color: "var(--ux)" },
+  ux:   { label: "User Experience",    num: "03", color: "var(--ux)" },
 };
 const PROJECTS = [
   /* Names inside the Venn are placed automatically: clustered around the middle of their section, kept off the edges. */
-  { id: "textile",  title: "Textile Development",       sets: ["wear"], color: "#3A1A14",
+  { id: "textile",  title: "Textile Development",       vennTitle: "Textile\nDevelopment", order: 8, sets: ["wear"], color: "#3A1A14",
     noMeta: true,
     book: [ /* swatch book: click the page or the arrows to flip */
       { src: "img/swatches/swatch-1.png", title: "Single-Weave Sample" },
@@ -761,12 +809,12 @@ const PROJECTS = [
       { src: "img/swatches/swatch-3.png", title: "Jersey Knit Sample" },
       { src: "img/swatches/swatch-4.png", title: "Biomaterials" },
     ],
-    body: "I've explored textile development through a variety of techniques, from hand-knitting to working with industrial looms and weaving machines. Experimenting with different fibers, weaving patterns, and biomaterials has helped me understand how textile structure and material properties influence flexibility, strength, and functionality. I especially enjoy exploring how traditional textile-making techniques can be combined with new materials to create functional, wearable designs.",
+    body: "I've explored textile development through a variety of techniques, from hand-knitting to working with industrial looms and weaving machines. Experimenting with different fibers, weaving patterns, and biomaterials has helped me understand how textile structure and material properties influence flexibility, strength, and functionality. I especially enjoy exploring how traditional textile-making techniques can be combined with new materials to create functional, wearable designs.\n\nThrough hand-stitching, machine sewing, tailoring, and garment creation, I've developed a hands-on understanding of how fabrics can be shaped into functional, wearable products. I've gained experience with pattern drafting, pinning, fitting, and adjusting garments, learning how small changes in construction can make a big difference in fit, comfort, and movement. Sewing has also taught me to think about design in three dimensions, translating flat patterns into finished pieces that work with the human body.",
     cutout: "img/cut-textile.png", tilt: 0, cutoutW: "92%", cutoutWPanel: "70%", cutoutPos: "top-left" }, /* hand enters from the card's top-left corner */
-  { id: "weaving",  title: "Sewing", sets: ["wear"], color: "#6B1E24", panelTitle: "Sewing & Garment Construction",
+  { id: "weaving",  title: "Sewing", hidden: true, /* folded into Textile Development */ sets: ["wear"], color: "#6B1E24", panelTitle: "Sewing & Garment Construction",
     noMeta: true, body: "Through hand-stitching, machine sewing, tailoring, and garment creation, I've developed a hands-on understanding of how fabrics can be shaped into functional, wearable products. I've gained experience with pattern drafting, pinning, fitting, and adjusting garments, learning how small changes in construction can make a big difference in fit, comfort, and movement. Sewing has also taught me to think about design in three dimensions, translating flat patterns into finished pieces that work with the human body.",
     cutout: "img/cut-sewing.png?v=2", tilt: 0, cutoutFit: "cover", cutoutWPanel: "70%" }, /* cropped to 4:5, flush on all four sides */
-  { id: "speac",    title: "SPEAC",                     sets: ["wear","me"], first: true,
+  { id: "speac",    title: "SPEAC",                     order: 1, featured: true, sets: ["wear","me"], first: true,
     year: "2024",
     skills: [
       ["Human-Centered Design", "SPEAC (Sleeve-Providing Ergonomic Assistant Communication) is a wearable tactile communication device that was developed around the goal of making communication more accessible for nonverbal individuals. Communication devices widely available on the market are large and clunky, making it inconvenient for users to carry and use. Throughout the design process, I prioritized intuitive interactions, comfort, and wearability to create a device that could integrate naturally into everyday life."],
@@ -779,7 +827,7 @@ const PROJECTS = [
       { tab: "build guide", name: "SPEAC Build Guide & Bill of Materials", path: "files/speac-build-guide.pdf", cover: "img/cover-speac-build-guide.jpg", kind: "PDF", pages: 8, size: "13.2 MB" },
       { tab: "diagrams", name: "SPEAC Technical Diagrams", path: "files/speac-diagrams.pdf", cover: "img/cover-speac-diagrams.jpg", kind: "PDF", pages: 8, size: "2.1 MB" },
     ] },
-  { id: "feig",     title: "Feig Lab",                  sets: ["wear","me"], first: true,
+  { id: "feig",     title: "Feig Lab",                  order: 2, featured: true, sets: ["wear","me"], first: true,
     role: "Research Assistant", year: "2026",
     skills: [
       ["Materials Research & Development", "During my summer research at Stanford's Feig Lab, I worked on developing hydrogel-based textiles for passive body cooling where I developed and refined hydrogel formulations to improve their moisture absorption, flexibility, and swelling behavior. I explored different polymer compositions, crosslinkers, and additives to understand how each component affected the material's properties and suitability for wearable cooling applications."],
@@ -792,7 +840,7 @@ const PROJECTS = [
     files: [
       { tab: "research poster", name: "Hydrogel-Textile for Optimal Sweat Management", path: "files/feig-lab-research-poster.pdf", cover: "img/cover-feig-lab-research-poster.jpg", kind: "PDF", pages: 1, size: "11.5 MB" },
     ] },
-  { id: "boot",     title: "Boot Buddy",                sets: ["wear","ux"], color: "#E2B24A", year: "2025",
+  { id: "boot",     title: "Boot Buddy",                order: 5, sets: ["wear","ux"], color: "#E2B24A", year: "2025",
     skills: [
       ["User Needfinding", "Boot Buddy started from exploring a common frustration: the discomfort and blisters that come with breaking in new boots. Through needfinding, I focused on understanding where users experience the most discomfort and identifying the underlying need for a simple, accessible solution that could work across different types of footwear."],
       ["Concept Development", "Rather than modifying individual boots, I wanted to develop a universal solution that users could wear with any pair. This led to Boot Buddy, a sock with strategically placed extra padding in areas prone to friction and pressure, designed to make breaking in new boots more comfortable without requiring users to change their footwear."],
@@ -804,7 +852,7 @@ const PROJECTS = [
       { tab: "poster", name: "Boot Buddy Poster", path: "files/boot-buddy-poster.jpg", cover: "img/cover-boot-buddy-poster.jpg", kind: "JPG", size: "217 KB" },
       { tab: "workbook", name: "Boot Buddy Design Workbook", path: "files/boot-buddy-workbook.pdf", cover: "img/cover-boot-buddy-workbook.jpg", kind: "PDF", pages: 14, size: "5.0 MB" },
     ] },
-  { id: "frc",      title: "FIRST Robotics",            sets: ["me"],
+  { id: "frc",      title: "FIRST Robotics",            order: 3, featured: true, sets: ["me"],
     cutout: "img/cut-frc.png?v=2", tilt: 0, cutoutW: "56%", cutoutWPanel: "40%", cutoutAlignY: "bottom", /* photo's bottom edge sits on the card's bottom edge */
     role: "Team President, Mechanism Lead, Drive Coach, Lead Strategist, Manufacturing Team",
     year: "2021–2025",
@@ -829,7 +877,7 @@ const PROJECTS = [
       { tab: "2025 binder", name: "2025 Reefscape Technical Binder", path: "files/2025-technical-binder.pdf", cover: "img/cover-2025-technical-binder.jpg", kind: "PDF", pages: 29, size: "9.1 MB" },
       { tab: "Gantt chart", name: "2024–2025 Robot Gantt Chart", path: "files/2024-2025-robot-gantt-chart.pdf", cover: "img/cover-2024-2025-robot-gantt-chart.jpg", kind: "PDF", pages: 9, size: "513 KB" },
     ] },
-  { id: "automata", title: "Automata",                  sets: ["me"], color: "#FAF0E2",
+  { id: "automata", title: "Automata",                  order: 4, sets: ["me"], color: "#FAF0E2",
     year: "2025",
     skills: [
       ["Mechanical Design", "My team designed and built a hand-cranked automaton that brought an original animated scene from the movie “How to Train Your Dragon” to life using purely mechanical motion. One of my biggest contributions was developing a modified slider-crank mechanism that allowed a slider to move perpendicular to its conventional orientation, challenging me to think beyond standard mechanism configurations while working within the constraints of a single rotating crank."],
@@ -844,10 +892,10 @@ const PROJECTS = [
       { tab: "mock-up", name: "Full Mock-Up", path: "files/automata-full-mockup.mp4", cover: "img/poster-automata-full-mockup.jpg", kind: "VIDEO", aspect: "720 / 504", frame: "3A" },
       { tab: "workbook", name: "Automata Workbook", path: "files/automata-workbook.pdf", cover: "img/cover-automata-workbook.jpg", kind: "PDF", pages: 11, size: "3.8 MB" },
     ] },
-  { id: "me80",     title: "Optimal Straw",             vennTitle: "Optimal\nStraw", sets: ["me","ux"], dot: "var(--me)", color: "#D97B3A",
+  { id: "me80",     title: "Optimal Straw",             hidden: true, /* back once it has content */             vennTitle: "Optimal\nStraw", sets: ["me","ux"], dot: "var(--me)", color: "#D97B3A",
     year: "2026", body: "More coming soon!",
     cutout: "img/cut-optimal-straw.png", tilt: 0, cutoutW: "92%", cutoutWPanel: "66%", cutoutPos: "bottom-left" }, /* hand enters from the card's bottom-left corner */
-  { id: "table",    title: "Portable Changing Table",   vennTitle: "Table", sets: ["me","ux"], dot: "var(--me)", color: "#7D7A45",
+  { id: "table",    title: "Portable Changing Table",   order: 7, vennTitle: "Table", sets: ["me","ux"], dot: "var(--me)", color: "#7D7A45",
     year: "2024",
     skills: [
       ["Human-Centered Design", "Most public restrooms lack accessible changing spaces for adults with disabilities who require assistance with personal care, often leaving individuals and caregivers without a safe, sanitary, or dignified option. To address this issue, I designed a portable, foldable changing table with a focus on accessibility and ease of use. I met with special education faculty and students to better understand their everyday challenges and identify the needs my design should address. These conversations helped me recognize the importance of involving users throughout the design process and considering how even small mechanical design decisions could make a meaningful difference."],
@@ -858,7 +906,7 @@ const PROJECTS = [
     files: [
       { tab: "build guide", name: "Portable Changing Table Build Guide & Bill of Materials", path: "files/portable-changing-table.pdf", cover: "img/cover-portable-changing-table.jpg", kind: "PDF", pages: 4, size: "1.3 MB" },
     ] },
-  { id: "oncall",   title: "On Call",                   sets: ["ux"],
+  { id: "oncall",   title: "On Call",                   hidden: true, /* lives under Experience */                   sets: ["ux"],
     role: "Jr. Captain of Community & Culture, Shift Lead (Barista)", year: "2025–Present",
     skills: [
       ["Community Outreach", "As Captain of Community & Culture at On Call Café, I lead the planning and coordination of events that bring together different parts of the Stanford community. I have collaborated with d.school professors, class presidents, Figma, SpaceX AI, and student filmmakers to organize speaker events, special collaborations, and screenings, turning creative ideas into experiences that connect people beyond the classroom."],
@@ -867,10 +915,10 @@ const PROJECTS = [
       ["Customer Service", "And of course, at the heart of On Call is the café itself. Working as a barista has taught me that hospitality is just as much about the people as it is about the drinks. Whether handling a busy shift, stepping in to help a teammate, or remembering the regulars like how Daniel always gets a full Kimcheese and a Friday Flower or that Carol likes her matcha with one pump rose and one pump lavender syrup, I try to make On Call a place where people feel genuinely welcomed and enjoy spending time."],
     ], color: "#7D7A45",
     cutout: "img/cut-on-call-wall.png", tilt: 0, cutoutFit: "cover", cutoutWPanel: "40%", cutoutPanel: "img/cut-on-call-sticker.png" }, /* card: sign + the wall it hangs on; panel: mascot sticker */
-  { id: "smg",      title: "Stanford Management",       vennTitle: "SMG", sets: ["ux"], color: "#FFFFFF",
+  { id: "smg",      title: "Stanford Management Group", hidden: true, /* lives under Experience */       vennTitle: "SMG", sets: ["ux"], color: "#FFFFFF",
     role: "Consultant", year: "2026–Present", body: "More coming soon!",
     cutout: "img/cut-smg.png", tilt: 0, cutoutW: "70%", cutoutWPanel: "46%" }, /* logo, white background removed */
-  { id: "d11",      title: "How To Ditch Your Phone",   vennTitle: "How To...", sets: ["ux"], color: "#8FA9C0",
+  { id: "d11",      title: "How To Ditch Your Phone",   order: 6, vennTitle: "How To...", sets: ["ux"], color: "#8FA9C0",
     year: "2025",
     skills: [
       ["Human-Centered Design", "My team and I designed an interactive website to help people spend less time on their phones by discovering alternative activities. Rather than simply discouraging screen time, we wanted to create a positive, engaging experience that encouraged users to explore other ways to spend their free time."],
@@ -883,7 +931,7 @@ const PROJECTS = [
       { tab: "workbook", name: "How To... Workbook", path: "files/how-to-workbook.pdf", cover: "img/cover-how-to-workbook.jpg", kind: "PDF", pages: 19, size: "7.1 MB" },
       { tab: "style guide", name: "How To... Style Guide", path: "files/how-to-style-guide.jpg", cover: "img/cover-how-to-style-guide.jpg", kind: "JPG", size: "439 KB" },
     ] },
-  { id: "tours",    title: "Tour Guide",                sets: ["ux"],
+  { id: "tours",    title: "Tour Guide",                hidden: true, /* lives under Experience */                sets: ["ux"],
     panelTitle: "Stanford Tour Guides", role: "Campus Tour Guide", year: "2026–Present",
     skills: [
       ["Hospitality", "As a tour guide, I am often one of the first people prospective students and their families interact with at Stanford, thus I always keep in mind that my interaction with a visitor might be the only impression of Stanford they ever get. It’s important for me to go the extra mile to be helpful, so whenever someone asks for a map, I always give them suggestions on places to visit across campus. If someone asks me a question about the university, I always supplement my answer with a personal experience that helps illustrate the point. I work to create a welcoming and engaging environment, helping visitors feel comfortable asking questions and making sure they left with a positive, genuine impression of the university."],
@@ -943,7 +991,7 @@ Object.keys(REGION_POS).forEach(k => {
 
 /* ---------- Venn: items ---------- */
 const byRegion = {};
-PROJECTS.forEach(p => (byRegion[key(p.sets)] ||= []).push(p));
+PROJECTS.filter(p => !p.hidden).forEach(p => (byRegion[key(p.sets)] ||= []).push(p));
 for (const [k,[x,y]] of Object.entries(REGION_POS)) {
   if (k === "me+ux+wear") {
     const t = svgEl("text", { class: "hcd", x, y: y - 17, "text-anchor": "middle", style: `fill:${REGION_TEXT[k]}` });
@@ -1096,6 +1144,69 @@ document.querySelectorAll(".s-land .pol[data-set]").forEach(p => {
   p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
 
+/* "I can ___ it.": types each verb, erases it, types the next. Click the verb for the next one;
+   hovering pauses; "see projects →" opens the matching projects. EDIT the lines here. */
+(() => {
+  const CAN = [
+    { verb: "engineer",   line: "Turn rough ideas into mechanisms that are precise, sturdy, and work every time.", go: { filter: "me" } },
+    { verb: "build",      line: "Sew, machine, solder and prototype by hand, from cardboard to aluminum to fabric.", go: { fam: "technical", skill: "prototyping" } },
+    { verb: "understand", line: "Listen first, so every design starts from a real person\u2019s need.", go: { filter: "all" } },
+    { verb: "own",        line: "Lead teams, plan timelines, and see a project through from sketch to finish.", go: { fam: "interpersonal", skill: "leadership" } },
+  ];
+  const TYPE_MS = 110, ERASE_MS = 42, HOLD_MS = 3400;
+  const vb = $("#can-verb"), one = $("#can-one"), box = document.querySelector(".s-can .can");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, tok = 0, paused = false, started = false, t;
+  const wait = ms => new Promise(r => t = setTimeout(r, still ? 0 : ms));
+  async function hold(ms, my) { let l = ms; while (l > 0) { await new Promise(r => t = setTimeout(r, 100)); if (my !== tok) return false; if (!paused) l -= 100; } return true; }
+  async function show(k, my) {
+    one.style.opacity = 0;
+    for (let n = vb.textContent.length; n >= 0; n--) { if (my !== tok) return; vb.textContent = vb.textContent.slice(0, n); await wait(ERASE_MS); }
+    i = k; const w = CAN[k].verb;
+    for (let n = 1; n <= w.length; n++) { if (my !== tok) return; vb.textContent = w.slice(0, n); await wait(TYPE_MS); }
+    one.innerHTML = `${CAN[k].line} <a href="#projects" data-k="${k}">see projects →</a>`; one.style.opacity = 1;
+  }
+  async function loop(k) { const my = ++tok; clearTimeout(t); for (;;) { await show(k, my); if (my !== tok) return; if (!await hold(HOLD_MS, my)) return; k = (k + 1) % CAN.length; } }
+  const next = () => loop((i + 1) % CAN.length);
+  vb.addEventListener("click", next);
+  vb.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
+  box.addEventListener("mouseenter", () => paused = true);
+  box.addEventListener("mouseleave", () => paused = false);
+  one.addEventListener("click", e => {
+    const a = e.target.closest("a[data-k]"); if (!a) return; e.preventDefault();
+    const g = CAN[+a.dataset.k].go;
+    if (g.skill) { if (!filter) setFilter("all"); skFam = g.fam; skPick = g.skill; setView("skill"); }
+    else { setView("project"); setFilter(g.filter); }
+    goProjects();
+  });
+  const start = () => { if (!started) { started = true; loop(0); } };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && start()), { threshold: .3 }).observe(box);
+  else start();
+  setTimeout(start, 4000); // fallback
+})();
+
+/* Select experiences: each row opens its write-up in the project panel */
+const EXPERIENCE = [ /* { org, role, years, line, id (panel to open), project (also a project page) } — EDIT these */
+  { org: "Feig Lab, Stanford", role: "Research Assistant", years: "2026", id: "feig", project: true,
+    line: "Developed hydrogel-based textiles for passive body cooling, from formulation to a full garment prototype." },
+  { org: "Stanford Management Group", role: "Consultant", years: "2026–Present", id: "smg",
+    line: "More coming soon." },
+  { org: "On Call Café", role: "Jr. Captain of Community & Culture · Shift Lead", years: "2025–Present", id: "oncall",
+    line: "Plan events with d.school professors, Figma, SpaceX AI and student filmmakers, and keep a team of baristas feeling at home." },
+  { org: "Stanford Tour Guides", role: "Campus Tour Guide", years: "2026–Present", id: "tours",
+    line: "Often the first face prospective students meet at Stanford; I make sure it's a warm one." },
+  { org: "FIRST Robotics", role: "Team President · Mechanism Lead · Drive Coach", years: "2021–2025", id: "frc", project: true,
+    line: "Led an 80-person team, built our 2023 robot's indexer, and secured sponsors like Boeing and RTX." },
+];
+$("#exp-list").innerHTML = EXPERIENCE.map(x => `
+  <li><button type="button" class="exp-row" data-id="${x.id}">
+    <span class="exp-org">${x.org}${x.project ? `<span class="exp-tag">project</span>` : ""}</span>
+    <span class="exp-meta">${x.role}<br>${x.years}</span>
+    <span class="exp-go" aria-hidden="true">›</span>
+    <span class="exp-one">${x.line}</span>
+  </button></li>`).join("");
+$("#exp-list").addEventListener("click", e => { const b = e.target.closest(".exp-row"); if (b) openProject(b.dataset.id); });
+
 /* Venn category titles: open the project cards for that category */
 document.querySelectorAll(".venn .set-label[data-set]").forEach(t => {
   const go = e => { e.stopPropagation(); setFilter(t.dataset.set); goProjects(); };
@@ -1164,6 +1275,7 @@ let snapT = null, snapRaf = null, snapping = false;
 const noAutoSnap = matchMedia("(max-width: 768px), (pointer: coarse)");
 function gentleSnap() {
   if (noAutoSnap.matches) return;
+  if (document.body.classList.contains("about-only")) return; // /about is a normal scrolling page
   if (autoOn && autoIdx < AUTO.length - 1) return;         // the intro autoplay is driving the scroll
   if (document.querySelector("dialog[open]")) return;        // a panel or pop-up is open
   const vh = innerHeight;
@@ -1174,7 +1286,7 @@ function gentleSnap() {
     if (best === null || Math.abs(delta) < Math.abs(best)) best = delta;
   });
   // About page: settle with its top tucked right under the top bar so it fills the view
-  const ab = $("#about");
+  const ab = null; // About is its own page now (/about), so the main page never snaps to it
   if (ab && !document.querySelector(".hob-panel.open")) {
     const d = ab.getBoundingClientRect().top - (navShown ? $("#topnav").offsetHeight : 0);
     if (best === null || Math.abs(d) < Math.abs(best)) best = d;
@@ -1240,7 +1352,7 @@ const CAT_BLURBS = {
   "me+ux": "This is where engineering meets empathy, and every design decision comes back to the person using it. Each one started with observing a real interaction, and ended with a mechanism designed to feel intuitive and work every time.",
   "ux+wear": "This is where garment meets everyday comfort, and I always design around the moment a person puts it on. Each project began with a small, familiar frustration, and ended as something designed to make getting dressed feel a little easier.",
 };
-const FILTERS = [["all","all projects"], ["me","mechanical engineering"], ["wear","wearables"], ["ux","customer experience"]];
+const FILTERS = [["all","all projects"], ["me","mechanical engineering"], ["wear","wearables"], ["ux","user experience"]];
 let filter = null; // null = cards folded away
 const chips = $("#chips"), grid = $("#grid"), note = $("#filter-note");
 FILTERS.forEach(([k,l]) => {
@@ -1327,6 +1439,7 @@ function dotFill(p) {
 }
 // order cards by their category numbers: (01), (01)(02), (01)(03), (02), (02)(03), (03)
 function byNum(a, b) {
+  if (a.order != null && b.order != null) return a.order - b.order; // explicit order (featured first)
   const nums = p => p.sets.map(s => SETS[s].num).sort();
   if (!!a.first !== !!b.first) return a.first ? -1 : 1; // projects marked `first` lead the list (SPEAC, Feig Lab)
   const x = nums(a), y = nums(b);
@@ -1338,7 +1451,7 @@ function byNum(a, b) {
 }
 function renderGrid() {
   const want = filter === "all" ? null : filter.split("+");
-  const list = PROJECTS.filter(p => !want || want.every(s => p.sets.includes(s))).sort(byNum);
+  const list = PROJECTS.filter(p => !p.hidden && (!want || want.every(s => p.sets.includes(s)))).sort(byNum);
   grid.innerHTML = "";
   list.forEach(p => {
     const n = PROJECTS.indexOf(p);
@@ -1347,6 +1460,7 @@ function renderGrid() {
     c.style.setProperty("--c", p.color || SHEETS[n % SHEETS.length]);
     c.innerHTML = `<span class="sheet">
         ${p.cutout ? `<img class="cutout" src="${p.cutout}" alt="" style="--tilt:${p.tilt ?? -8}deg;${p.cutoutW ? `width:${p.cutoutW};` : ""}${p.cutoutAlign === "right" ? "justify-self:end;" : ""}${p.cutoutAlignY === "bottom" ? "align-self:end;" : ""}${p.cutoutFit === "height" ? "position:absolute;top:0;left:50%;height:100%;width:auto;translate:-50% 0;" : ""}${p.cutoutFit === "cover" ? "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" : ""}${p.shiftY ? `translate:0 ${p.shiftY}px;` : ""}${p.cutoutPos === "top-left" ? "position:absolute;top:0;left:0;" : ""}${p.cutoutPos === "top-right" ? "position:absolute;top:0;right:0;" : ""}${p.cutoutPos === "bottom-left" ? "position:absolute;bottom:0;left:0;" : ""}">` : ""}
+        ${p.featured ? `<span class="feat">★ featured</span>` : ""}
         <span class="tab dot-c" style="--c:${dotFill(p)}"></span>
       </span>
       <span class="foot"><h3>${p.title}</h3><span class="mono">${[...p.sets].sort((a, b) => SETS[a].num.localeCompare(SETS[b].num)).map(s => `(${SETS[s].num})`).join(" ")}</span></span>`;
@@ -1457,21 +1571,18 @@ function openProject(id) {
   renderFolders(p.files || []);
   drawer.showModal();
 }
-/* Swatch book (Textile Development): one page at a time, click to flip */
+/* Swatch book (Textile Development): top-bound pages flip up (↑ / click the page) and back down (↓) */
 let book = [], bookI = 0;
 function renderBook(pages) {
   book = pages; bookI = 0;
   $("#d-book").hidden = !pages.length;
-  if (pages.length) showPage(0, false);
-  pages.forEach(pg => { const im = new Image(); im.src = pg.src; }); // preload so flips are instant
+  $("#d-book-pg").innerHTML = pages.map(pg => `<img src="${pg.src}" alt="${pg.title}">`).join("");
+  if (pages.length) showPage(0);
 }
-function showPage(i, animate = true) {
-  bookI = (i + book.length) % book.length;
-  const img = $("#d-book-img"), pg = book[bookI];
-  const swap = () => { img.src = pg.src; img.alt = pg.title; $("#d-book-cap").textContent = `${pg.title} · ${bookI + 1} / ${book.length}`; };
-  if (!animate) return swap();
-  img.classList.add("turning");
-  setTimeout(() => { swap(); img.classList.remove("turning"); }, 180);
+function showPage(i) {
+  bookI = (i + book.length) % book.length; // loops: past the last page drops back to the first, and back from the first flips to the last
+  [...$("#d-book-pg").children].forEach((im, k) => { im.classList.toggle("up", k < bookI); im.classList.toggle("cur", k === bookI); im.setAttribute("aria-hidden", String(k !== bookI)); });
+  $("#d-book-cap").textContent = `${book[bookI].title} · ${bookI + 1} / ${book.length}`;
 }
 $("#d-book-pg").addEventListener("click", () => showPage(bookI + 1));
 $("#d-book").querySelectorAll("[data-b]").forEach(b => b.addEventListener("click", () => showPage(bookI + +b.dataset.b)));
@@ -1596,6 +1707,11 @@ const nav = $("#topnav"), projectsEl = $("#projects");
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 let navShown = false; // the bars slide in on the first scroll down, then stay
 function updateNav() {
+  if (document.body.classList.contains("about-only")) {
+    navShown = true; nav.classList.add("show"); $("#bottombar").classList.add("show"); document.body.classList.add("bars-on");
+    nav.querySelectorAll("[data-go]").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === "about")));
+    return;
+  }
   const inProjects = projectsEl.getBoundingClientRect().top < innerHeight * 0.6;
   if (inProjects || scrollY > 8) navShown = true;
   nav.classList.toggle("show", navShown);
@@ -1604,7 +1720,8 @@ function updateNav() {
   const mid = innerHeight * 0.5, ar = $("#about").getBoundingClientRect(), pr2 = projectsEl.getBoundingClientRect();
   const inAbout = ar.top < mid && ar.bottom > mid;
   const inProj = pr2.top < mid && pr2.bottom > mid;
-  nav.querySelectorAll("[data-go]").forEach(b => b.setAttribute("aria-current", b.dataset.go === (inAbout ? "about" : inProj ? "projects" : "stage")));
+  const er = $("#experience").getBoundingClientRect(), inExp = er.top < mid && er.bottom > mid;
+  nav.querySelectorAll("[data-go]").forEach(b => b.setAttribute("aria-current", b.dataset.go === (inAbout ? "about" : inExp ? "experience" : inProj ? "projects" : "stage")));
 }
 // Copy email + toast
 const toast = $("#toast"); let toastT;
@@ -1623,8 +1740,37 @@ setBarHeight(); addEventListener("resize", setBarHeight);
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(setBarHeight);
 addEventListener("scroll", updateNav, { passive: true });
 addEventListener("resize", updateNav);
+/* ---------- /about route ----------
+   On annieso.com the About page lives at /about (about.html on GitHub). Elsewhere (claude.ai) it uses #about. */
+const ROUTED = /(^|\.)annieso\.com$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const isAboutURL = () => /\/about(\.html)?\/?$/.test(location.pathname) || location.hash === "#about";
+function applyRoute() {
+  const on = isAboutURL();
+  document.body.classList.toggle("about-only", on);
+  document.title = on ? "About · Annie So" : "Annie So";
+  if (on) { setFilter(null); scrollTo(0, 0); }
+  updateNav();
+}
+function setRoute(about, then) {
+  if (about !== isAboutURL()) {
+    if (ROUTED) history.pushState(null, "", about ? "/about" : "/");
+    else if (about) location.hash = "about";
+    else history.pushState(null, "", location.pathname + location.search);
+  }
+  applyRoute();
+  if (then) requestAnimationFrame(() => requestAnimationFrame(then));
+}
+addEventListener("popstate", applyRoute);
+addEventListener("hashchange", applyRoute);
+
 nav.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
   openHob(null); // any top-bar choice folds away the cello / drawings drop-downs
+  if (b.dataset.go === "about") { setRoute(true); scrollTo(0, 0); return; }
+  if (document.body.classList.contains("about-only")) { // leaving /about: back to the main page, then go where they asked
+    const go = b.dataset.go;
+    setRoute(false, () => go === "projects" ? (setFilter("all"), goProjects()) : go === "stage" ? scrollTo(0, 0) : document.getElementById(go).scrollIntoView());
+    return;
+  }
   if (b.dataset.go === "projects") { if (!filter) setFilter("all"); goProjects(); return; } // Projects in the bar opens the cards
   if (b.dataset.go === "stage") { setFilter(null); openHob(null); scrollTo({ top: 0, behavior: smooth() }); } // Home folds away the project cards and the cello / drawings drop-downs
   else document.getElementById(b.dataset.go).scrollIntoView({ behavior: smooth() });
@@ -1633,6 +1779,7 @@ updateNav();
 
 /* ---------- Start ---------- */
 setFilter(null);
+applyRoute();
 fitChips();
 requestAnimationFrame(() => requestAnimationFrame(() => { startReveal(); startAuto(); }));
 </script>
